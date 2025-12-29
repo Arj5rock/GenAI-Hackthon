@@ -40,8 +40,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             className={`h-16 px-3 sm:px-4 md:px-6 flex items-center justify-between fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b ${theme === 'light'
-                    ? 'bg-white/70 border-gray-200'
-                    : 'bg-slate-900/70 border-slate-800'
+                ? 'bg-white/70 border-gray-200'
+                : 'bg-slate-900/70 border-slate-800'
                 }`}
             style={{
                 // ensure header spans the viewport and sits above other elements
@@ -71,8 +71,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
             <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
                 {/* Search Bar - Hidden on mobile */}
                 <div className={`hidden lg:flex items-center px-3 py-1.5 rounded-lg border ${theme === 'light'
-                        ? 'bg-gray-50 border-gray-200'
-                        : 'bg-slate-800 border-slate-700'
+                    ? 'bg-gray-50 border-gray-200'
+                    : 'bg-slate-800 border-slate-700'
                     }`}>
                     <Search size={16} className="text-gray-400 mr-2" />
                     <input
@@ -87,8 +87,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
                 <button
                     onClick={toggleTheme}
                     className={`p-2 rounded-lg transition-colors ${theme === 'light'
-                            ? 'hover:bg-gray-100 text-gray-600'
-                            : 'hover:bg-white/5 text-gray-300'
+                        ? 'hover:bg-gray-100 text-gray-600'
+                        : 'hover:bg-white/5 text-gray-300'
                         }`}
                 >
                     {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
@@ -98,8 +98,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
                     <button
                         onClick={() => setShowNotifs(s => !s)}
                         className={`p-2 rounded-lg transition-colors relative ${theme === 'light'
-                                ? 'hover:bg-gray-100 text-gray-600'
-                                : 'hover:bg-white/5 text-gray-300'
+                            ? 'hover:bg-gray-100 text-gray-600'
+                            : 'hover:bg-white/5 text-gray-300'
                             }`}
                         aria-label="Notifications"
                     >
@@ -120,18 +120,59 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
                             {notifications.length === 0 ? (
                                 <div className="p-4 text-sm text-gray-500">No notifications</div>
                             ) : (
-                                notifications.map(n => (
-                                    <div key={n.id} className={`p-3 flex items-start gap-3 cursor-pointer ${n.read ? 'opacity-70' : ''}`} onClick={() => { markRead(n.id); if (n.onClick) n.onClick(); }}>
-                                        <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-100 text-blue-600">
-                                            {n.icon || '🔔'}
+                                <>
+                                    {/* Admin Section */}
+                                    {notifications.some(n => n.category === 'admin') && (
+                                        <div className="border-b border-gray-600/30">
+                                            <div className={`px-3 py-2 text-xs font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500 bg-gray-50' : 'text-gray-400 bg-slate-700/50'}`}>
+                                                Admin
+                                            </div>
+                                            {notifications.filter(n => n.category === 'admin').map(n => (
+                                                <div key={n.id} className={`p-3 flex items-start gap-3 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${n.read ? 'opacity-60' : ''}`} onClick={() => { markRead(n.id); if (n.onClick) n.onClick(); }}>
+                                                    <div className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center bg-red-100 text-red-600 overflow-hidden border border-red-200 dark:bg-red-900/20 dark:border-red-800 dark:text-red-400">
+                                                        {n.image ? (
+                                                            <img src={n.image.startsWith('http') ? n.image : `http://localhost:5000${n.image}`} alt="Notif" className="w-full h-full object-cover" />
+                                                        ) : (
+                                                            n.icon || '🛡️'
+                                                        )}
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className={`text-sm font-semibold truncate ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>{n.title || 'System Alert'}</div>
+                                                        <div className={`text-xs ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{n.message}</div>
+                                                        <div className="text-[10px] text-gray-400 mt-1">{new Date(n.timestamp).toLocaleString()}</div>
+                                                    </div>
+                                                </div>
+                                            ))}
                                         </div>
-                                        <div className="flex-1">
-                                            <div className={`text-sm font-semibold ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>{n.title || 'Update'}</div>
-                                            <div className={`text-xs ${theme === 'light' ? 'text-gray-500' : 'text-gray-400'}`}>{n.message}</div>
-                                            <div className="text-2xs text-gray-400 mt-1 text-right">{new Date(n.timestamp).toLocaleString()}</div>
+                                    )}
+
+                                    {/* User Section (Only show header if Admin section exists, or just always show logic) */}
+                                    {notifications.some(n => n.category !== 'admin') && (
+                                        <div>
+                                            {notifications.some(n => n.category === 'admin') && (
+                                                <div className={`px-3 py-2 text-xs font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500 bg-gray-50' : 'text-gray-400 bg-slate-700/50'}`}>
+                                                    User
+                                                </div>
+                                            )}
+                                            {notifications.filter(n => n.category !== 'admin').map(n => (
+                                                <div key={n.id} className={`p-3 flex items-start gap-3 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${n.read ? 'opacity-60' : ''}`} onClick={() => { markRead(n.id); if (n.onClick) n.onClick(); }}>
+                                                    <div className={`w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden border ${theme === 'light' ? 'bg-blue-50 border-blue-100 text-blue-500' : 'bg-blue-900/20 border-blue-800 text-blue-400'}`}>
+                                                        {n.image ? (
+                                                            <img src={n.image.startsWith('http') ? n.image : `http://localhost:5000${n.image}`} alt="Notif" className="w-full h-full object-cover" />
+                                                        ) : (
+                                                            n.icon || '🔔'
+                                                        )}
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className={`text-sm font-semibold truncate ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>{n.title || 'Notification'}</div>
+                                                        <div className={`text-xs ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{n.message}</div>
+                                                        <div className="text-[10px] text-gray-400 mt-1">{new Date(n.timestamp).toLocaleString()}</div>
+                                                    </div>
+                                                </div>
+                                            ))}
                                         </div>
-                                    </div>
-                                ))
+                                    )}
+                                </>
                             )}
                         </div>
                     )}
@@ -140,8 +181,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
                 <button
                     onClick={handleProfileClick}
                     className={`p-2 rounded-lg transition-colors ${theme === 'light'
-                            ? 'hover:bg-blue-100 text-blue-600'
-                            : 'hover:bg-blue-500/10 text-blue-400'
+                        ? 'hover:bg-blue-100 text-blue-600'
+                        : 'hover:bg-blue-500/10 text-blue-400'
                         }`}
                     title={isLoggedIn ? "Go to Profile" : "Login"}
                 >
@@ -152,8 +193,8 @@ const Header = ({ title, onMenuClick, onLogout, nav }) => {
                     <button
                         onClick={handleLogout}
                         className={`p-2 rounded-lg transition-colors ${theme === 'light'
-                                ? 'hover:bg-red-100 text-red-600'
-                                : 'hover:bg-red-500/10 text-red-400'
+                            ? 'hover:bg-red-100 text-red-600'
+                            : 'hover:bg-red-500/10 text-red-400'
                             }`}
                         title="Logout"
                     >

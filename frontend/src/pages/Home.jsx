@@ -9,23 +9,31 @@ import api from '../utils/api';
 import animeHackerGirl from '../assets/anime_hacker_girl.png';
 import animeTechBoy from '../assets/anime_tech_boy.png';
 
-const FeatureCard = ({ icon, title, description, delay }) => {
+const FeatureCard = ({ icon, title, description, delay, color }) => {
     const { theme } = useTheme();
+    // Map color name to actual tailored classes if needed, or use inline styles for dynamic colors
+    const colorClasses = {
+        'blue': 'text-google-blue bg-google-blue/10 group-hover:bg-google-blue/20',
+        'red': 'text-google-red bg-google-red/10 group-hover:bg-google-red/20',
+        'yellow': 'text-google-yellow bg-google-yellow/10 group-hover:bg-google-yellow/20',
+        'green': 'text-google-green bg-google-green/10 group-hover:bg-google-green/20',
+    };
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay }}
-            className={`p-6 rounded-2xl border backdrop-blur-sm hover:shadow-xl transition-all duration-300 group ${theme === 'light'
-                ? 'bg-white/80 border-gray-200 hover:border-blue-500/50'
-                : 'bg-white/5 border-white/10 hover:border-blue-500/50'
+            className={`p-6 rounded-2xl border transition-all duration-300 group ${theme === 'light'
+                ? 'bg-white border-gray-100 hover:shadow-lg hover:border-google-blue/30'
+                : 'bg-[#202124] border-gray-800 hover:border-google-blue/30'
                 }`}
         >
-            <div className="mb-4 p-3 rounded-xl bg-blue-500/10 w-fit text-blue-500 group-hover:scale-110 transition-transform duration-300">
+            <div className={`mb-4 p-3 rounded-xl w-fit transition-transform duration-300 group-hover:scale-110 ${colorClasses[color] || colorClasses['blue']}`}>
                 {icon}
             </div>
-            <h3 className={`text-xl font-bold mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+            <h3 className={`text-xl font-bold mb-2 ${theme === 'light' ? 'text-gray-800' : 'text-gray-100'}`}>
                 {title}
             </h3>
             <p className={`${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
@@ -38,9 +46,9 @@ const FeatureCard = ({ icon, title, description, delay }) => {
 const StatCard = ({ label, value, icon }) => {
     const { theme } = useTheme();
     return (
-        <div className={`flex items-center gap-4 p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-gray-200' : 'bg-slate-800 border-slate-700'
+        <div className={`flex items-center gap-4 p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-gray-100 shadow-sm' : 'bg-[#202124] border-gray-800'
             }`}>
-            <div className="p-3 rounded-lg bg-blue-500/10 text-blue-500">
+            <div className="p-3 rounded-lg bg-google-blue/10 text-google-blue">
                 {icon}
             </div>
             <div>
@@ -92,16 +100,16 @@ const Home = () => {
     return (
         <div className="relative w-full overflow-hidden">
             {/* Hero Section */}
-            <section className="relative min-h-screen flex items-center justify-center pt-20 px-4">
+            <section className={`relative min-h-screen flex items-center justify-center pt-20 px-4 ${theme === 'light' ? 'bg-white' : 'bg-[#202124]'}`}>
                 {/* Background Elements */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     <motion.div
                         style={{ y: y1, rotate }}
-                        className="absolute top-[10%] left-[5%] w-64 h-64 rounded-full bg-blue-500/10 blur-[80px]"
+                        className="absolute top-[10%] left-[5%] w-64 h-64 rounded-full bg-google-blue/5 blur-[80px]"
                     />
                     <motion.div
                         style={{ y: y2 }}
-                        className="absolute bottom-[10%] right-[5%] w-96 h-96 rounded-full bg-purple-500/10 blur-[100px]"
+                        className="absolute bottom-[10%] right-[5%] w-96 h-96 rounded-full bg-google-red/5 blur-[100px]"
                     />
                 </div>
 
@@ -112,17 +120,17 @@ const Home = () => {
                         transition={{ duration: 0.8 }}
                         className="relative z-20"
                     >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-500 text-sm font-medium mb-6">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-google-blue/10 text-google-blue text-sm font-medium mb-6">
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-google-blue"></span>
                             </span>
                             v2.0 Now Available
                         </div>
-                        <h1 className={`text-5xl md:text-7xl font-bold mb-6 leading-tight ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                        <h1 className={`text-5xl md:text-7xl font-bold mb-6 leading-tight ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>
                             Master the Art of <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">
-                                Web Security
+                            <span>
+                                <span className="text-google-blue">Web</span> <span className="text-google-red">Security</span>
                             </span>
                         </h1>
                         <p className={`text-xl mb-8 leading-relaxed max-w-lg ${theme === 'light' ? 'text-gray-600' : 'text-gray-300'}`}>
@@ -173,7 +181,7 @@ const Home = () => {
             </section>
 
             {/* Features Grid */}
-            <section className={`py-24 px-4 ${theme === 'light' ? 'bg-gray-50' : 'bg-slate-900/50'}`}>
+            <section className={`py-24 px-4 ${theme === 'light' ? 'bg-google-gray' : 'bg-[#171717]'}`}>
                 <div className="container mx-auto">
                     <div className="text-center mb-16">
                         <h2 className={`text-4xl font-bold mb-4 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
@@ -190,36 +198,42 @@ const Home = () => {
                             title="Vulnerability Labs"
                             description="Hands-on labs for OWASP Top 10 vulnerabilities including XSS, SQLi, and more."
                             delay={0.1}
+                            color="blue"
                         />
                         <FeatureCard
                             icon={<Lock />}
                             title="Secure Authentication"
                             description="Test and verify authentication mechanisms with JWT handling and role-based access control."
                             delay={0.2}
+                            color="red"
                         />
                         <FeatureCard
                             icon={<Activity />}
                             title="Real-time Monitoring"
                             description="Admin dashboard with live tracking of login attempts, user activity, and system health."
                             delay={0.3}
+                            color="yellow"
                         />
                         <FeatureCard
                             icon={<Terminal />}
                             title="Interactive Console"
                             description="Execute commands and payloads in a simulated environment to understand attack vectors."
                             delay={0.4}
+                            color="green"
                         />
                         <FeatureCard
                             icon={<Globe />}
                             title="Modern Web Stack"
                             description="Built with React, Node.js, and MongoDB, demonstrating security in modern architectures."
                             delay={0.5}
+                            color="blue"
                         />
                         <FeatureCard
                             icon={<Cpu />}
                             title="Performance Optimized"
                             description="Lightweight and fast, ensuring a smooth experience while running complex simulations."
                             delay={0.6}
+                            color="red"
                         />
                     </div>
                 </div>

@@ -48,7 +48,7 @@ const Tools = () => {
             title: 'Domain & Subdomain Enumeration',
             description: 'Discover and map all subdomains associated with a target domain. Identify hidden infrastructure and potential attack surfaces.',
             icon: Globe,
-            color: 'from-blue-500 to-cyan-500',
+            color: 'blue',
             path: '/tools/domain-enumeration',
             delay: 0.1,
             badge: 'Advanced',
@@ -59,7 +59,7 @@ const Tools = () => {
             title: 'OSINT Tool',
             description: 'Gather open-source intelligence on targets. Extract public information, email patterns, and digital footprints.',
             icon: Search,
-            color: 'from-purple-500 to-pink-500',
+            color: 'red',
             path: '/tools/osint',
             delay: 0.2,
             badge: 'Intelligence',
@@ -70,7 +70,7 @@ const Tools = () => {
             title: 'Port Scanner',
             description: 'Scan and identify open ports on target systems. Detect running services and potential vulnerabilities.',
             icon: Wifi,
-            color: 'from-orange-500 to-red-500',
+            color: 'yellow',
             path: '/tools/port-scanner',
             delay: 0.3,
             badge: 'Network',
@@ -81,7 +81,7 @@ const Tools = () => {
             title: 'Email Tracker',
             description: 'Track email opens and user interactions. Monitor delivery status and engagement metrics.',
             icon: Mail,
-            color: 'from-green-500 to-emerald-500',
+            color: 'green',
             path: '/tools/email-tracker',
             delay: 0.4,
             badge: 'Tracking',
@@ -92,13 +92,58 @@ const Tools = () => {
             title: 'Secure File Crypto',
             description: 'Encrypt and decrypt files with military-grade Fernet encryption. Generate secure keys and protect sensitive data.',
             icon: Lock,
-            color: 'from-purple-600 to-indigo-600',
+            color: 'blue',
             path: '/tools/secure-crypto',
             delay: 0.5,
             badge: 'Encryption',
             features: ['File Encryption', 'Key Generation', 'Secure Storage']
+        },
+        {
+            id: 6,
+            title: 'Web Interceptor',
+            description: 'Analyze and modify HTTP requests in real-time. Detect vulnerabilities like XSS, SQLi with automated scanning.',
+            icon: Shield,
+            color: 'red',
+            path: '/tools/web-interceptor',
+            delay: 0.6,
+            badge: 'Vulnerability',
+            features: ['Request Interception', 'Auto-Scan', 'XSS/SQLi Detection']
         }
     ];
+
+    const getToolStyles = (color, theme) => {
+        const colors = {
+            blue: {
+                bg: 'bg-google-blue/10',
+                text: 'text-google-blue',
+                badge: theme === 'light' ? 'bg-google-blue/10 text-google-blue' : 'bg-google-blue/20 text-google-blue',
+                iconBg: 'bg-google-blue',
+                border: 'hover:border-google-blue/50'
+            },
+            red: {
+                bg: 'bg-google-red/10',
+                text: 'text-google-red',
+                badge: theme === 'light' ? 'bg-google-red/10 text-google-red' : 'bg-google-red/20 text-google-red',
+                iconBg: 'bg-google-red',
+                border: 'hover:border-google-red/50'
+            },
+            yellow: {
+                bg: 'bg-google-yellow/10',
+                text: 'text-google-yellow',
+                badge: theme === 'light' ? 'bg-google-yellow/10 text-google-yellow' : 'bg-google-yellow/20 text-google-yellow',
+                iconBg: 'bg-google-yellow',
+                border: 'hover:border-google-yellow/50'
+            },
+            green: {
+                bg: 'bg-google-green/10',
+                text: 'text-google-green',
+                badge: theme === 'light' ? 'bg-google-green/10 text-google-green' : 'bg-google-green/20 text-google-green',
+                iconBg: 'bg-google-green',
+                border: 'hover:border-google-green/50'
+            },
+        };
+        return colors[color] || colors.blue;
+    };
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -122,21 +167,21 @@ const Tools = () => {
     };
 
     return (
-        <div className={`min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden ${theme === 'light' 
-            ? 'bg-gradient-to-br from-gray-50 via-blue-50 to-gray-50' 
-            : 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900'}`}>
-            
+        <div className={`min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden ${theme === 'light'
+            ? 'bg-white'
+            : 'bg-[#171717]'}`}>
+
             {/* Animated Background Elements */}
             <div className="fixed inset-0 pointer-events-none">
                 <motion.div
                     animate={{ x: [0, 100, 0], y: [0, 50, 0] }}
                     transition={{ duration: 20, repeat: Infinity }}
-                    className={`absolute top-20 left-10 w-72 h-72 ${theme === 'light' ? 'bg-blue-100' : 'bg-blue-900/20'} rounded-full mix-blend-multiply filter blur-3xl opacity-30`}
+                    className={`absolute top-20 left-10 w-72 h-72 ${theme === 'light' ? 'bg-google-blue/30' : 'bg-google-blue/10'} rounded-full mix-blend-multiply filter blur-3xl opacity-30`}
                 />
                 <motion.div
                     animate={{ x: [0, -100, 0], y: [0, -50, 0] }}
                     transition={{ duration: 25, repeat: Infinity }}
-                    className={`absolute bottom-20 right-10 w-72 h-72 ${theme === 'light' ? 'bg-purple-100' : 'bg-purple-900/20'} rounded-full mix-blend-multiply filter blur-3xl opacity-30`}
+                    className={`absolute bottom-20 right-10 w-72 h-72 ${theme === 'light' ? 'bg-google-red/30' : 'bg-google-red/10'} rounded-full mix-blend-multiply filter blur-3xl opacity-30`}
                 />
             </div>
 
@@ -148,28 +193,26 @@ const Tools = () => {
                     transition={{ duration: 0.8 }}
                     className="text-center mb-20"
                 >
-                    <motion.div 
+                    <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6 backdrop-blur-lg ${theme === 'light' 
-                            ? 'bg-gradient-to-r from-blue-100/80 to-purple-100/80 text-blue-700 border border-blue-200/50' 
-                            : 'bg-gradient-to-r from-blue-900/30 to-purple-900/30 text-blue-300 border border-blue-700/30'}`}>
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6 backdrop-blur-lg ${theme === 'light'
+                            ? 'bg-google-blue/10 text-google-blue border border-google-blue/20'
+                            : 'bg-google-blue/20 text-google-blue border border-google-blue/30'}`}>
                         <Zap size={16} />
                         🛠️ Advanced Security Arsenal
                     </motion.div>
 
-                    <motion.h1 
+                    <motion.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.3 }}
-                        className={`text-5xl sm:text-6xl lg:text-7xl font-black mb-6 ${theme === 'light' 
-                            ? 'bg-gradient-to-r from-blue-900 via-purple-900 to-blue-900 bg-clip-text text-transparent' 
-                            : 'bg-gradient-to-r from-blue-300 via-purple-300 to-blue-300 bg-clip-text text-transparent'}`}>
-                        Professional Toolkit
+                        className={`text-5xl sm:text-6xl lg:text-7xl font-black mb-6 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                        Professional <span className="text-google-blue">Toolkit</span>
                     </motion.h1>
 
-                    <motion.p 
+                    <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
@@ -198,15 +241,15 @@ const Tools = () => {
                                 key={idx}
                                 whileHover={{ scale: 1.05 }}
                                 className={`p-4 rounded-xl backdrop-blur-lg border ${theme === 'light'
-                                    ? 'bg-white/60 border-gray-200/50'
-                                    : 'bg-slate-800/40 border-slate-700/50'}`}
+                                    ? 'bg-white border-gray-100 hover:border-google-blue/30 shadow-sm'
+                                    : 'bg-[#202124] border-gray-700 hover:border-google-blue/30'}`}
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 text-white">
+                                    <div className="p-2 rounded-lg bg-google-blue/10 text-google-blue">
                                         <StatIcon size={20} />
                                     </div>
                                     <div>
-                                        <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stat.value}</div>
+                                        <div className={`text-2xl font-bold ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>{stat.value}</div>
                                         <div className={`text-xs ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{stat.label}</div>
                                     </div>
                                 </div>
@@ -225,6 +268,8 @@ const Tools = () => {
                     {tools.map((tool) => {
                         const Icon = tool.icon;
                         const isHovered = hoveredTool === tool.id;
+                        const styles = getToolStyles(tool.color, theme);
+
                         return (
                             <motion.div
                                 key={tool.id}
@@ -233,16 +278,16 @@ const Tools = () => {
                                 onHoverEnd={() => setHoveredTool(null)}
                                 onClick={() => navigate(tool.path)}
                                 className={`cursor-pointer group relative rounded-2xl p-6 backdrop-blur-xl border transition-all duration-300 overflow-hidden ${theme === 'light'
-                                    ? 'bg-white/70 border-gray-200/50 hover:border-gray-300 shadow-xl hover:shadow-2xl'
-                                    : 'bg-slate-800/40 border-slate-700/50 hover:border-slate-600/50 shadow-2xl shadow-black/30 hover:shadow-black/50'
+                                    ? `bg-white border-gray-100 ${styles.border} shadow-lg hover:shadow-xl`
+                                    : `bg-[#202124] border-gray-700 ${styles.border} shadow-xl hover:shadow-2xl`
                                     }`}
                             >
                                 {/* Gradient Background Overlay */}
-                                <motion.div 
+                                <motion.div
                                     initial={{ opacity: 0 }}
-                                    animate={{ opacity: isHovered ? 0.15 : 0 }}
+                                    animate={{ opacity: isHovered ? 0.05 : 0 }}
                                     transition={{ duration: 0.3 }}
-                                    className={`absolute inset-0 bg-gradient-to-br ${tool.color}`} 
+                                    className={`absolute inset-0 ${styles.bg.replace('/10', '/30')}`}
                                 />
 
                                 {/* Badge */}
@@ -251,17 +296,14 @@ const Tools = () => {
                                         initial={{ scale: 0, rotate: -180 }}
                                         animate={{ scale: 1, rotate: 0 }}
                                         transition={{ delay: tool.delay + 0.2 }}
-                                        className={`px-3 py-1 rounded-full text-xs font-bold ${theme === 'light'
-                                            ? 'bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700'
-                                            : 'bg-gradient-to-r from-blue-900/30 to-purple-900/30 text-blue-300'
-                                            }`}
+                                        className={`px-3 py-1 rounded-full text-xs font-bold ${styles.badge}`}
                                     >
                                         {tool.badge}
                                     </motion.span>
                                     <motion.div
                                         animate={{ rotate: isHovered ? 360 : 0 }}
                                         transition={{ duration: 0.6 }}
-                                        className={`p-2 rounded-lg bg-gradient-to-br ${tool.color} text-white`}
+                                        className={`p-2 rounded-lg ${styles.iconBg} text-white`}
                                     >
                                         <Icon size={20} />
                                     </motion.div>
@@ -292,8 +334,8 @@ const Tools = () => {
                                     </motion.div>
 
                                     {/* Arrow */}
-                                    <motion.div 
-                                        className={`flex items-center font-semibold group-hover:gap-2 transition-all duration-300 ${theme === 'light' ? 'text-blue-600' : 'text-blue-400'}`}
+                                    <motion.div
+                                        className={`flex items-center font-semibold group-hover:gap-2 transition-all duration-300 ${styles.text}`}
                                         animate={{ x: isHovered ? 4 : 0 }}
                                     >
                                         Launch <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -317,32 +359,32 @@ const Tools = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 1 }}
                     className={`mt-20 p-8 rounded-2xl backdrop-blur-lg border-2 ${theme === 'light'
-                        ? 'bg-gradient-to-r from-yellow-50/80 to-orange-50/80 border-yellow-200/50'
-                        : 'bg-gradient-to-r from-yellow-900/10 to-orange-900/10 border-yellow-700/30'
+                        ? 'bg-google-yellow/5 border-google-yellow/20'
+                        : 'bg-google-yellow/5 border-google-yellow/20'
                         }`}
                 >
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
-                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-900' : 'text-yellow-300'}`}>
+                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
                                 <Shield size={18} /> Legal Notice
                             </h4>
-                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
+                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-700' : 'text-yellow-300'}`}>
                                 Unauthorized access to computer systems is illegal. Always ensure proper authorization.
                             </p>
                         </div>
                         <div>
-                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-900' : 'text-yellow-300'}`}>
+                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
                                 <Zap size={18} /> Ethical Use
                             </h4>
-                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
+                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-700' : 'text-yellow-300'}`}>
                                 These tools are for authorized security testing and educational purposes only.
                             </p>
                         </div>
                         <div>
-                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-900' : 'text-yellow-300'}`}>
+                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
                                 <TrendingUp size={18} /> Responsibility
                             </h4>
-                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-800' : 'text-yellow-200'}`}>
+                            <p className={`text-sm ${theme === 'light' ? 'text-yellow-700' : 'text-yellow-300'}`}>
                                 You are responsible for all actions taken using these tools.
                             </p>
                         </div>

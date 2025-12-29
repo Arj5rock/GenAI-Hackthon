@@ -15,19 +15,25 @@ module.exports = {
     },
     extend: {
       colors: {
+        'google-blue': '#4285F4',
+        'google-red': '#EA4335',
+        'google-yellow': '#FBBC05',
+        'google-green': '#34A853',
+        'google-gray': '#F1F3F4',
+        'google-dark': '#202124',
         'bg-light-mid': '#F5F5F5',   // White Smoke
         'bg-light-end': '#E8F5E9',   // Light Greenish White
-        'bg-dark-start': '#0A192F', // Deep Navy Blue
-        'bg-dark-mid': '#172A45',   // Darker Steel Blue
-        'bg-dark-end': '#213B5C',   // Deep Blue-Gray
-        'glass-light': 'rgba(255, 255, 255, 0.8)', // More opaque white
-        'glass-dark': 'rgba(23, 42, 69, 0.6)',     // Dark Blue with transparency
-        'glass-border-light': 'rgba(179, 229, 252, 0.6)', // Light Blue with transparency
-        'glass-border-dark': 'rgba(0, 206, 209, 0.2)',    // Dark Turquoise with transparency
-        'btn-light-start': '#3B82F6', // Blue-500
-        'btn-light-end': '#9333EA',   // Purple-600
-        'btn-dark-start': '#2DD4BF',  // Teal-400
-        'btn-dark-end': '#3B82F6',    // Blue-500
+        'bg-dark-start': '#202124', // Google Dark Background
+        'bg-dark-mid': '#292a2d',   // Slightly lighter
+        'bg-dark-end': '#303134',   // Even lighter
+        'glass-light': 'rgba(255, 255, 255, 0.9)', // More opaque white
+        'glass-dark': 'rgba(32, 33, 36, 0.8)',     // Google Dark with transparency
+        'glass-border-light': 'rgba(66, 133, 244, 0.2)', // Google Blue with transparency
+        'glass-border-dark': 'rgba(234, 67, 53, 0.2)',    // Google Red with transparency
+        'btn-light-start': '#4285F4', // Google Blue
+        'btn-light-end': '#34A853',   // Google Green
+        'btn-dark-start': '#EA4335',  // Google Red
+        'btn-dark-end': '#FBBC05',    // Google Yellow
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
@@ -74,5 +80,6 @@ module.exports = {
       },
     },
   },
+
   plugins: [],
 }

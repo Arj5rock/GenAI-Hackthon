@@ -59,8 +59,14 @@
 @layer components {
   /* Mobile-optimized utilities */
   .pb-safe {
-    @apply pb-4 sm:pb-0;
+    padding-bottom: 1rem;
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .pb-safe {
+      padding-bottom: 0;
+    }
   }
 
   .pt-safe {

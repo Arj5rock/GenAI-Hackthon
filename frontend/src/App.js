@@ -16,6 +16,7 @@ import PhoneLookupAdvanced from './pages/tools/PhoneLookupAdvanced';
 import PortScannerTool from './pages/tools/PortScannerTool';
 import EmailTrackerTool from './pages/tools/EmailTrackerTool';
 import SecureFileCryptoTool from './pages/tools/SecureFileCryptoTool';
+import WebInterceptor from './pages/tools/WebInterceptor';
 
 // Pages
 import LoginPage from './pages/Login';
@@ -183,206 +184,214 @@ const App = () => {
         <AuthProvider>
           <ThemeProvider>
             <Routes>
-            {/* Public Routes */}
-            <Route path="/login" element={<LoginPage />} />
+              {/* Public Routes */}
+              <Route path="/login" element={<LoginPage />} />
 
-            <Route path="/" element={
-              <MainWebsiteLayout title="CyberGuard Solutions">
-                <HomePage />
-              </MainWebsiteLayout>
-            } />
-
-            <Route path="/about" element={
-              <MainWebsiteLayout title="About Us">
-                <AboutPage />
-              </MainWebsiteLayout>
-            } />
-
-            <Route path="/website/vulnerabilities" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Vulnerability Labs">
-                  <VulnerabilitiesPage />
+              <Route path="/" element={
+                <MainWebsiteLayout title="CyberGuard Solutions">
+                  <HomePage />
                 </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              } />
 
-            <Route path="/website/vulnerabilities/xss" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="XSS Lab">
-                  <XSSPage />
+              <Route path="/about" element={
+                <MainWebsiteLayout title="About Us">
+                  <AboutPage />
                 </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              } />
 
-            <Route path="/website/vulnerabilities/sqli" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="SQL Injection Lab">
-                  <SQLInjectionPage />
+              <Route path="/website/vulnerabilities" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Vulnerability Labs">
+                    <VulnerabilitiesPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/xss" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="XSS Lab">
+                    <XSSPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/sqli" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="SQL Injection Lab">
+                    <SQLInjectionPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/broken-auth" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Broken Authentication Lab">
+                    <BrokenAuthPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/sensitive-data-exposure" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Sensitive Data Exposure Lab">
+                    <SensitiveDataExposurePage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/xxe" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="XXE Lab">
+                    <XXEPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/broken-access-control" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Broken Access Control Lab">
+                    <BrokenAccessControlPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/security-misconfiguration" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Security Misconfiguration Lab">
+                    <SecurityMisconfigurationPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/insecure-deserialization" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Insecure Deserialization Lab">
+                    <InsecureDeserializationPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/known-vulnerabilities" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Known Vulnerabilities Lab">
+                    <KnownVulnerabilitiesPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/logging-monitoring" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Logging & Monitoring Lab">
+                    <LoggingMonitoringPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/website/vulnerabilities/client-side-scripting" element={
+                <ProtectedRoute>
+                  <MainWebsiteLayout title="Client-Side Scripting Lab">
+                    <ClientSideScriptingPage />
+                  </MainWebsiteLayout>
+                </ProtectedRoute>
+              } />
+
+              <Route path="/profile" element={
+                <MainWebsiteLayout title="Your Profile">
+                  <ProfilePage />
                 </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              } />
 
-            <Route path="/website/vulnerabilities/broken-auth" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Broken Authentication Lab">
-                  <BrokenAuthPage />
+              <Route path="/leaderboard" element={
+                <MainWebsiteLayout title="Leaderboard">
+                  <LeaderboardPage />
                 </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              } />
 
-            <Route path="/website/vulnerabilities/sensitive-data-exposure" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Sensitive Data Exposure Lab">
-                  <SensitiveDataExposurePage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              {/* Tools Routes - Admin Only */}
+              <Route path="/tools" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Tools">
+                    <ToolsPage />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/xxe" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="XXE Lab">
-                  <XXEPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/domain-enumeration" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Domain Enumeration">
+                    <DomainEnumerationTool />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/broken-access-control" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Broken Access Control Lab">
-                  <BrokenAccessControlPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/osint" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="OSINT Tool">
+                    <OSINTToolAdvanced />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/security-misconfiguration" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Security Misconfiguration Lab">
-                  <SecurityMisconfigurationPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/mobile-tracker" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Mobile Tracker">
+                    <MobileTracker />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/insecure-deserialization" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Insecure Deserialization Lab">
-                  <InsecureDeserializationPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/phone-lookup" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Phone Lookup">
+                    <PhoneLookupAdvanced />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/known-vulnerabilities" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Known Vulnerabilities Lab">
-                  <KnownVulnerabilitiesPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/port-scanner" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Port Scanner">
+                    <PortScannerTool />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/logging-monitoring" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Logging & Monitoring Lab">
-                  <LoggingMonitoringPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/email-tracker" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Email Tracker">
+                    <EmailTrackerTool />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/website/vulnerabilities/client-side-scripting" element={
-              <ProtectedRoute>
-                <MainWebsiteLayout title="Client-Side Scripting Lab">
-                  <ClientSideScriptingPage />
-                </MainWebsiteLayout>
-              </ProtectedRoute>
-            } />
+              <Route path="/tools/secure-crypto" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Secure File Crypto">
+                    <SecureFileCryptoTool />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/profile" element={
-              <MainWebsiteLayout title="Your Profile">
-                <ProfilePage />
-              </MainWebsiteLayout>
-            } />
+              <Route path="/tools/web-interceptor" element={
+                <ToolsProtectedRoute>
+                  <MainWebsiteLayout title="Web Interceptor">
+                    <WebInterceptor />
+                  </MainWebsiteLayout>
+                </ToolsProtectedRoute>
+              } />
 
-            <Route path="/leaderboard" element={
-              <MainWebsiteLayout title="Leaderboard">
-                <LeaderboardPage />
-              </MainWebsiteLayout>
-            } />
+              {/* Admin Routes */}
+              <Route path="/dashboard" element={
+                <ProtectedRoute requiredRole="admin">
+                  <DashboardWrapper />
+                </ProtectedRoute>
+              } />
 
-            {/* Tools Routes - Admin Only */}
-            <Route path="/tools" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Tools">
-                  <ToolsPage />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/domain-enumeration" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Domain Enumeration">
-                  <DomainEnumerationTool />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/osint" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="OSINT Tool">
-                  <OSINTToolAdvanced />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/mobile-tracker" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Mobile Tracker">
-                  <MobileTracker />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/phone-lookup" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Phone Lookup">
-                  <PhoneLookupAdvanced />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/port-scanner" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Port Scanner">
-                  <PortScannerTool />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/email-tracker" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Email Tracker">
-                  <EmailTrackerTool />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            <Route path="/tools/secure-crypto" element={
-              <ToolsProtectedRoute>
-                <MainWebsiteLayout title="Secure File Crypto">
-                  <SecureFileCryptoTool />
-                </MainWebsiteLayout>
-              </ToolsProtectedRoute>
-            } />
-
-            {/* Admin Routes */}
-            <Route path="/dashboard" element={
-              <ProtectedRoute requiredRole="admin">
-                <DashboardWrapper />
-              </ProtectedRoute>
-            } />
-
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </ThemeProvider>
-      </AuthProvider>
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </ThemeProvider>
+        </AuthProvider>
       </NotificationsProvider>
     </Router>
   );

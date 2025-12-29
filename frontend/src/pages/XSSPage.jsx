@@ -67,9 +67,17 @@ const XSSPage = () => {
             await api.post('/auth/profile/solve', { labId, labName });
             setIsSolved(true);
             setShowCongratulations(true);
-            await getProfile(); // Refresh profile
+            const updatedProfile = await getProfile(); // Refresh profile
             // push notification
-            addNotification({ type: 'labSolved', title: 'Lab Solved', message: `${labName} completed! Great work.`, icon: '🏆' });
+            const avatar = updatedProfile?.avatar || updatedProfile?.user?.avatar;
+            addNotification({
+                type: 'labSolved',
+                category: 'user',
+                title: 'Lab Solved',
+                message: `${labName} completed! Great work.`,
+                icon: '🏆',
+                image: avatar
+            });
         } catch (err) {
             console.error('Error marking lab as solved:', err);
         }
@@ -131,8 +139,8 @@ const XSSPage = () => {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 100 }}
                     className={`fixed top-24 right-4 p-4 rounded-xl shadow-2xl z-50 flex items-center gap-3 backdrop-blur-md border-2 ${messageType === 'success'
-                            ? 'bg-gradient-to-r from-green-500 to-emerald-600 border-green-400 text-white'
-                            : 'bg-gradient-to-r from-red-500 to-rose-600 border-red-400 text-white'
+                        ? 'bg-gradient-to-r from-green-500 to-emerald-600 border-green-400 text-white'
+                        : 'bg-gradient-to-r from-red-500 to-rose-600 border-red-400 text-white'
                         }`}
                 >
                     {messageType === 'success' ? <CheckCircle size={24} /> : <AlertCircle size={24} />}
@@ -174,8 +182,8 @@ const XSSPage = () => {
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ delay: 0.2 }}
                             className={`inline-flex items-center gap-3 px-6 py-3 rounded-full backdrop-blur-md border-2 ${isVulnerable
-                                    ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-green-400/50'
-                                    : 'bg-gradient-to-r from-red-500/20 to-rose-500/20 border-red-400/50'
+                                ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-green-400/50'
+                                : 'bg-gradient-to-r from-red-500/20 to-rose-500/20 border-red-400/50'
                                 }`}
                         >
                             <Shield size={24} className={isVulnerable ? 'text-green-400' : 'text-red-400'} />
@@ -209,8 +217,8 @@ const XSSPage = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                     className={`relative p-8 md:p-10 rounded-3xl shadow-2xl border-2 backdrop-blur-xl mb-8 overflow-hidden group ${theme === 'light'
-                            ? 'bg-gradient-to-br from-white via-white to-red-50/50 border-red-200/50'
-                            : 'bg-gradient-to-br from-slate-800/90 via-slate-800/80 to-red-900/20 border-red-500/30'
+                        ? 'bg-gradient-to-br from-white via-white to-red-50/50 border-red-200/50'
+                        : 'bg-gradient-to-br from-slate-800/90 via-slate-800/80 to-red-900/20 border-red-500/30'
                         }`}
                 >
                     <div className="absolute inset-0 bg-gradient-to-r from-red-500/0 via-orange-500/0 to-red-500/0 group-hover:from-red-500/5 group-hover:via-orange-500/5 group-hover:to-red-500/5 transition-all duration-500"></div>
@@ -235,8 +243,8 @@ const XSSPage = () => {
                                     value={commentInput}
                                     onChange={(e) => setCommentInput(e.target.value)}
                                     className={`w-full p-4 rounded-xl border-2 outline-none transition-all duration-300 h-32 text-lg font-mono ${theme === 'light'
-                                            ? 'bg-white/80 border-red-200 focus:border-red-400 focus:ring-4 focus:ring-red-200/50 text-gray-900'
-                                            : 'bg-slate-900/50 border-red-500/30 focus:border-red-400 focus:ring-4 focus:ring-red-500/20 text-white'
+                                        ? 'bg-white/80 border-red-200 focus:border-red-400 focus:ring-4 focus:ring-red-200/50 text-gray-900'
+                                        : 'bg-slate-900/50 border-red-500/30 focus:border-red-400 focus:ring-4 focus:ring-red-500/20 text-white'
                                         }`}
                                     placeholder="Try: <script>alert('XSSed!')</script>"
                                     required
@@ -265,8 +273,8 @@ const XSSPage = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
                     className={`relative p-8 md:p-10 rounded-3xl shadow-2xl border-2 backdrop-blur-xl overflow-hidden ${theme === 'light'
-                            ? 'bg-gradient-to-br from-white via-white to-orange-50/50 border-orange-200/50'
-                            : 'bg-gradient-to-br from-slate-800/90 via-slate-800/80 to-orange-900/20 border-orange-500/30'
+                        ? 'bg-gradient-to-br from-white via-white to-orange-50/50 border-orange-200/50'
+                        : 'bg-gradient-to-br from-slate-800/90 via-slate-800/80 to-orange-900/20 border-orange-500/30'
                         }`}
                 >
                     <div className="flex items-center gap-3 mb-8">
@@ -286,8 +294,8 @@ const XSSPage = () => {
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.5 + index * 0.1 }}
                                 className={`p-6 rounded-2xl border-2 backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${theme === 'light'
-                                        ? 'bg-white/60 border-orange-200/50 hover:border-orange-300'
-                                        : 'bg-slate-700/40 border-orange-500/30 hover:border-orange-400/50'
+                                    ? 'bg-white/60 border-orange-200/50 hover:border-orange-300'
+                                    : 'bg-slate-700/40 border-orange-500/30 hover:border-orange-400/50'
                                     }`}
                             >
                                 <div className="flex items-start gap-4">
@@ -333,8 +341,8 @@ const XSSPage = () => {
                             exit={{ scale: 0.8, opacity: 0 }}
                             onClick={(e) => e.stopPropagation()}
                             className={`relative max-w-md w-full p-8 rounded-3xl shadow-2xl border-2 ${theme === 'light'
-                                    ? 'bg-gradient-to-br from-yellow-50 via-orange-50 to-yellow-100 border-yellow-300'
-                                    : 'bg-gradient-to-br from-yellow-900/90 via-orange-900/80 to-yellow-800/90 border-yellow-500/50'
+                                ? 'bg-gradient-to-br from-yellow-50 via-orange-50 to-yellow-100 border-yellow-300'
+                                : 'bg-gradient-to-br from-yellow-900/90 via-orange-900/80 to-yellow-800/90 border-yellow-500/50'
                                 }`}
                         >
                             <button

@@ -79,7 +79,7 @@ export const AuthProvider = ({ children }) => {
                 const lastKey = `lastLogin_${username}`;
                 const streakKey = `loginStreak_${username}`;
                 const last = localStorage.getItem(lastKey);
-                const today = new Date().toISOString().slice(0,10);
+                const today = new Date().toISOString().slice(0, 10);
                 let streak = parseInt(localStorage.getItem(streakKey) || '0', 10) || 0;
 
                 if (last === today) {
@@ -87,7 +87,7 @@ export const AuthProvider = ({ children }) => {
                 } else {
                     if (last) {
                         const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-                        if (last === yesterday.toISOString().slice(0,10)) {
+                        if (last === yesterday.toISOString().slice(0, 10)) {
                             streak = streak + 1;
                         } else {
                             streak = 1;
@@ -103,7 +103,23 @@ export const AuthProvider = ({ children }) => {
                 setProfile(prev => prev ? { ...prev, streak } : { ...profileData, streak });
 
                 // welcome notification
-                addNotification({ type: 'welcome', title: 'Welcome', message: `Welcome back, ${username}!`, meta: { username } });
+                let role = 'user';
+                try {
+                    const decoded = JSON.parse(atob(token.split('.')[1]));
+                    role = decoded.user?.role || 'user';
+                } catch (e) {
+                    console.error('Error decoding token for role', e);
+                }
+
+                const avatar = profileData?.avatar || profileData?.user?.avatar || (profile && profile.avatar);
+                addNotification({
+                    type: 'welcome',
+                    category: role === 'admin' ? 'admin' : 'user',
+                    title: 'Welcome',
+                    image: avatar, // Add avatar image
+                    message: `Welcome back, ${username}!`,
+                    meta: { username }
+                });
             }
         } catch (err) {
             console.error('Error during post-login profile fetch', err);

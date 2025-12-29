@@ -102,12 +102,12 @@ const Leaderboard = () => {
 
     const getTierColor = (tier) => {
         const tiers = {
-            elite: { bg: 'from-yellow-500 to-orange-500', text: 'text-yellow-600', label: '🏆 ELITE' },
-            master: { bg: 'from-purple-500 to-pink-500', text: 'text-purple-600', label: '⭐ MASTER' },
-            expert: { bg: 'from-blue-500 to-cyan-500', text: 'text-blue-600', label: '💎 EXPERT' },
-            advanced: { bg: 'from-green-500 to-emerald-500', text: 'text-green-600', label: '🚀 ADVANCED' },
-            intermediate: { bg: 'from-indigo-500 to-blue-500', text: 'text-indigo-600', label: '📈 INTERMEDIATE' },
-            beginner: { bg: 'from-gray-500 to-slate-500', text: 'text-gray-600', label: '🌱 BEGINNER' },
+            elite: { bg: 'from-google-red to-red-600', text: 'text-google-red', label: '🏆 ELITE' },
+            master: { bg: 'from-google-yellow to-yellow-500', text: 'text-google-yellow', label: '⭐ MASTER' },
+            expert: { bg: 'from-google-blue to-blue-600', text: 'text-google-blue', label: '💎 EXPERT' },
+            advanced: { bg: 'from-google-green to-green-600', text: 'text-google-green', label: '🚀 ADVANCED' },
+            intermediate: { bg: 'from-blue-400 to-indigo-500', text: 'text-blue-500', label: '📈 INTERMEDIATE' },
+            beginner: { bg: 'from-gray-400 to-gray-500', text: 'text-gray-500', label: '🌱 BEGINNER' },
         };
         return tiers[tier] || tiers.beginner;
     };
@@ -152,11 +152,11 @@ const Leaderboard = () => {
     };
 
     return (
-        <div className={`min-h-screen py-6 px-4 ${theme === 'light' ? 'bg-gradient-to-br from-white via-gray-50 to-blue-50' : 'bg-gradient-to-br from-slate-950 via-slate-900 to-purple-950'}`}>
+        <div className={`min-h-screen pt-24 pb-12 px-4 ${theme === 'light' ? 'bg-white' : 'bg-[#202124]'}`}>
             {/* Animated Background */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
                 <motion.div
-                    className={`absolute top-10 right-10 w-96 h-96 rounded-full blur-3xl ${theme === 'light' ? 'bg-yellow-200/30' : 'bg-yellow-500/20'}`}
+                    className={`absolute top-10 right-10 w-96 h-96 rounded-full blur-3xl opacity-20 ${theme === 'light' ? 'bg-google-blue/30' : 'bg-google-blue/20'}`}
                     animate={{
                         y: [0, 50, 0],
                         x: [0, 50, 0],
@@ -168,7 +168,7 @@ const Leaderboard = () => {
                     }}
                 />
                 <motion.div
-                    className={`absolute -bottom-20 -left-20 w-96 h-96 rounded-full blur-3xl ${theme === 'light' ? 'bg-blue-200/30' : 'bg-blue-500/20'}`}
+                    className={`absolute -bottom-20 -left-20 w-96 h-96 rounded-full blur-3xl opacity-20 ${theme === 'light' ? 'bg-google-red/30' : 'bg-google-red/20'}`}
                     animate={{
                         y: [0, -50, 0],
                         x: [0, -50, 0],
@@ -180,7 +180,7 @@ const Leaderboard = () => {
                     }}
                 />
                 <motion.div
-                    className={`absolute top-1/2 left-1/3 w-72 h-72 rounded-full blur-3xl ${theme === 'light' ? 'bg-purple-200/20' : 'bg-purple-500/20'}`}
+                    className={`absolute top-1/2 left-1/3 w-72 h-72 rounded-full blur-3xl opacity-20 ${theme === 'light' ? 'bg-google-yellow/30' : 'bg-google-yellow/20'}`}
                     animate={{
                         scale: [1, 1.2, 1],
                     }}
@@ -192,7 +192,7 @@ const Leaderboard = () => {
                 />
             </div>
 
-            <div className="relative z-10 max-w-7xl mx-auto">
+            <div className="relative z-10 max-w-6xl mx-auto">
                 {/* Header Section */}
                 <motion.div
                     initial={{ opacity: 0, y: -30 }}
@@ -205,11 +205,11 @@ const Leaderboard = () => {
                             animate={{ rotate: [0, 10, -10, 0] }}
                             transition={{ duration: 2, repeat: Infinity }}
                         >
-                            <Trophy size={48} className={theme === 'light' ? 'text-yellow-500' : 'text-yellow-400'} />
+                            <Trophy size={48} className="text-google-yellow" />
                         </motion.div>
                     </div>
-                    <h1 className={`text-4xl md:text-5xl font-black mb-2 bg-clip-text text-transparent ${theme === 'light' ? 'bg-gradient-to-r from-yellow-600 to-orange-600' : 'bg-gradient-to-r from-yellow-400 to-orange-400'}`}>
-                        LEADERBOARD
+                    <h1 className={`text-4xl md:text-5xl font-black mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                        LEADER<span className="text-google-blue">BOARD</span>
                     </h1>
                     <p className={`text-lg md:text-xl ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
                         Compete with the best hackers and security experts
@@ -221,18 +221,18 @@ const Leaderboard = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 }}
-                    className={`rounded-2xl p-6 mb-6 backdrop-blur-xl border ${theme === 'light' ? 'bg-white/80 border-gray-200' : 'bg-slate-800/50 border-slate-700'}`}
+                    className={`rounded-2xl p-4 mb-4 backdrop-blur-xl border ${theme === 'light' ? 'bg-white border-gray-200 shadow-sm' : 'bg-[#303134] border-gray-700'}`}
                 >
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {/* Sort Options */}
                         <div>
-                            <h3 className={`text-sm font-bold uppercase tracking-wider mb-4 ${theme === 'light' ? 'text-gray-700' : 'text-gray-400'}`}>
+                            <h3 className={`text-xs font-bold uppercase tracking-wider mb-2 ${theme === 'light' ? 'text-gray-700' : 'text-gray-400'}`}>
                                 Sort By
                             </h3>
-                            <div className="flex gap-3">
+                            <div className="flex gap-2">
                                 <button
                                     onClick={() => setSortBy('score')}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${sortBy === 'score'
+                                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-300 ${sortBy === 'score'
                                         ? theme === 'light'
                                             ? 'bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg'
                                             : 'bg-gradient-to-r from-yellow-600 to-orange-600 text-white shadow-lg'
@@ -241,12 +241,12 @@ const Leaderboard = () => {
                                             : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
                                         }`}
                                 >
-                                    <Zap size={18} />
+                                    <Zap size={16} />
                                     Score
                                 </button>
                                 <button
                                     onClick={() => setSortBy('labs')}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${sortBy === 'labs'
+                                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-300 ${sortBy === 'labs'
                                         ? theme === 'light'
                                             ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg'
                                             : 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg'
@@ -255,7 +255,7 @@ const Leaderboard = () => {
                                             : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
                                         }`}
                                 >
-                                    <Target size={18} />
+                                    <Target size={16} />
                                     Labs Solved
                                 </button>
                             </div>
@@ -263,7 +263,7 @@ const Leaderboard = () => {
 
                         {/* Filter by Tier */}
                         <div>
-                            <h3 className={`text-sm font-bold uppercase tracking-wider mb-4 ${theme === 'light' ? 'text-gray-700' : 'text-gray-400'}`}>
+                            <h3 className={`text-xs font-bold uppercase tracking-wider mb-2 ${theme === 'light' ? 'text-gray-700' : 'text-gray-400'}`}>
                                 Filter by Tier
                             </h3>
                             <div className="flex gap-2 flex-wrap">
@@ -271,7 +271,7 @@ const Leaderboard = () => {
                                     <button
                                         key={tier}
                                         onClick={() => setFilter(tier)}
-                                        className={`px-3 py-2 rounded-lg text-xs font-bold uppercase transition-all duration-300 ${filter === tier
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all duration-300 ${filter === tier
                                             ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
                                             : theme === 'light'
                                                 ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -310,7 +310,7 @@ const Leaderboard = () => {
                         variants={container}
                         initial="hidden"
                         animate="visible"
-                        className="space-y-4"
+                        className="space-y-3"
                     >
                         {sortedData.map((user, index) => {
                             const tierColor = getTierColor(user.tier);
@@ -318,179 +318,176 @@ const Leaderboard = () => {
 
                             return (
                                 <>
-                                <motion.div
-                                    key={user.id}
-                                    variants={item}
-                                    whileHover={{ scale: 1.01, x: 8 }}
-                                    className={`relative group overflow-hidden rounded-2xl p-6 backdrop-blur-xl border transition-all duration-300 ${isTopThree
+                                    <motion.div
+                                        key={user.id}
+                                        variants={item}
+                                        whileHover={{ scale: 1.005, x: 4 }}
+                                        className={`relative group overflow-hidden rounded-xl p-4 backdrop-blur-xl border transition-all duration-300 ${isTopThree
                                             ? theme === 'light'
-                                                ? 'bg-gradient-to-r from-yellow-50 via-white to-orange-50 border-yellow-300 shadow-2xl'
-                                                : 'bg-gradient-to-r from-yellow-950/40 via-slate-800/50 to-orange-950/40 border-yellow-700/50 shadow-2xl'
+                                                ? 'bg-orange-50/50 border-google-yellow/50 shadow-md'
+                                                : 'bg-[#303134] border-google-yellow/30 shadow-md'
                                             : theme === 'light'
-                                                ? 'bg-white/60 border-gray-200 hover:shadow-xl'
-                                                : 'bg-slate-800/30 border-slate-700 hover:shadow-xl'
-                                        }`}
-                                >
-                                    {/* Animated background for top 3 */}
-                                    {isTopThree && (
-                                        <motion.div
-                                            className="absolute inset-0 opacity-20"
-                                            animate={{
-                                                backgroundPosition: ['0% 0%', '100% 100%'],
-                                            }}
-                                            transition={{
-                                                duration: 3,
-                                                repeat: Infinity,
-                                                repeatType: 'reverse',
-                                            }}
-                                        />
-                                    )}
+                                                ? 'bg-white border-gray-200 hover:shadow-md'
+                                                : 'bg-[#303134] border-gray-700 hover:shadow-md'
+                                            }`}
+                                    >
+                                        {/* Animated background for top 3 */}
+                                        {isTopThree && (
+                                            <motion.div
+                                                className="absolute inset-0 opacity-10"
+                                                animate={{
+                                                    backgroundPosition: ['0% 0%', '100% 100%'],
+                                                }}
+                                                transition={{
+                                                    duration: 3,
+                                                    repeat: Infinity,
+                                                    repeatType: 'reverse',
+                                                }}
+                                            />
+                                        )}
 
-                                    {/* Hover glow effect */}
-                                    <div className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-xl ${`bg-gradient-to-r ${tierColor.bg}`}`} />
+                                        {/* Hover glow effect */}
+                                        <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-10 transition-opacity duration-300 blur-xl ${`bg-gradient-to-r ${tierColor.bg}`}`} />
 
-                                    <div className="relative z-10 flex items-center justify-between gap-6">
-                                        {/* Left Section: Rank & User Info */}
-                                        <div className="flex items-center gap-6 flex-1 min-w-0">
-                                            {/* Rank Badge */}
-                                            <div className={`flex items-center justify-center w-16 h-16 rounded-xl font-bold text-2xl ${isTopThree
-                                                    ? `bg-gradient-to-br ${tierColor.bg} text-white shadow-lg`
-                                                    : theme === 'light'
-                                                        ? 'bg-gray-200 text-gray-700'
-                                                        : 'bg-slate-700 text-gray-300'
-                                                }`}>
-                                                {isTopThree ? getMedalIcon(index + 1) : <span className={tierColor.text}># {index + 1}</span>}
-                                            </div>
-
-                                            {/* User Info */}
+                                        <div className="relative z-10 flex items-center justify-between gap-4">
+                                            {/* Left Section: Rank & User Info */}
                                             <div className="flex items-center gap-4 flex-1 min-w-0">
-                                                <div className={`flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center text-3xl overflow-hidden border-2 ${theme === 'light'
+                                                {/* Rank Badge */}
+                                                <div className={`flex items-center justify-center w-12 h-12 rounded-lg font-bold text-xl ${isTopThree
+                                                    ? `bg-gradient-to-br ${tierColor.bg} text-white shadow-sm`
+                                                    : theme === 'light'
+                                                        ? 'bg-gray-100 text-gray-700'
+                                                        : 'bg-slate-700 text-gray-300'
+                                                    }`}>
+                                                    {isTopThree ? getMedalIcon(index + 1) : <span className={tierColor.text}># {index + 1}</span>}
+                                                </div>
+
+                                                {/* User Info */}
+                                                <div className="flex items-center gap-3 flex-1 min-w-0">
+                                                    <div className={`flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center text-2xl overflow-hidden border ${theme === 'light'
                                                         ? 'bg-gradient-to-br from-blue-100 to-purple-100 border-blue-200'
                                                         : 'bg-gradient-to-br from-blue-900/40 to-purple-900/40 border-blue-700/50'
-                                                    }`}>
-                                                    {(typeof user.avatar === 'string' && (user.avatar.startsWith('/') || user.avatar.startsWith('http'))) ? (
-                                                        <img
-                                                            src={user.avatar.startsWith('http') ? user.avatar : `http://localhost:5000${user.avatar}`}
-                                                            alt={user.username}
-                                                            className="w-full h-full object-cover"
-                                                        />
-                                                    ) : (
-                                                        user.avatar
-                                                    )}
-                                                </div>
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="flex items-center gap-3 flex-wrap">
-                                                        <h3 className={`text-lg md:text-xl font-bold truncate ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
-                                                            {user.username}
-                                                        </h3>
-                                                        <span className={`px-2 py-1 rounded-full text-xs font-bold uppercase whitespace-nowrap bg-gradient-to-r ${tierColor.bg} text-white`}>
-                                                            {tierColor.label}
-                                                        </span>
+                                                        }`}>
+                                                        {(typeof user.avatar === 'string' && (user.avatar.startsWith('/') || user.avatar.startsWith('http'))) ? (
+                                                            <img
+                                                                src={user.avatar.startsWith('http') ? user.avatar : `http://localhost:5000${user.avatar}`}
+                                                                alt={user.username}
+                                                                className="w-full h-full object-cover"
+                                                            />
+                                                        ) : (
+                                                            user.avatar
+                                                        )}
                                                     </div>
-                                                    <div className="mt-1">
-                                                        <div className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>Rank #{index + 1} • {user.score} pts</div>
-                                                    </div>
-                                                    {user.streak > 0 && (
-                                                        <div className="flex items-center gap-2 mt-2">
-                                                            <Flame size={16} className="text-orange-500 flex-shrink-0" />
-                                                            <span className={`text-sm font-bold ${theme === 'light' ? 'text-orange-600' : 'text-orange-400'}`}>
-                                                                {user.streak} day streak
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="flex items-center gap-2 flex-wrap">
+                                                            <h3 className={`text-base font-bold truncate ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                                                                {user.username}
+                                                            </h3>
+                                                            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase whitespace-nowrap bg-gradient-to-r ${tierColor.bg} text-white`}>
+                                                                {tierColor.label}
                                                             </span>
                                                         </div>
-                                                    )}
+                                                        <div className="mt-0.5">
+                                                            <div className={`text-xs ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>Rank #{index + 1} • {user.score} pts</div>
+                                                        </div>
+                                                        {user.streak > 0 && (
+                                                            <div className="flex items-center gap-1 mt-1">
+                                                                <Flame size={12} className="text-orange-500 flex-shrink-0" />
+                                                                <span className={`text-[10px] font-bold ${theme === 'light' ? 'text-orange-600' : 'text-orange-400'}`}>
+                                                                    {user.streak} day streak
+                                                                </span>
+                                                            </div>
+                                                        )}
+                                                    </div>
                                                 </div>
+                                            </div>
+
+                                            {/* Right Section: Stats */}
+                                            <div className="hidden sm:grid grid-cols-4 gap-3 flex-shrink-0">
+                                                {/* Score */}
+                                                <div className={`text-center p-2 rounded-lg ${theme === 'light' ? 'bg-google-yellow/5' : 'bg-google-yellow/5'}`}>
+                                                    <div className="text-lg font-black text-google-yellow">
+                                                        {user.score}
+                                                    </div>
+                                                    <p className={`text-[10px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500' : 'text-gray-500'}`}>
+                                                        Points
+                                                    </p>
+                                                </div>
+
+                                                {/* Labs */}
+                                                <div className={`text-center p-2 rounded-lg ${theme === 'light' ? 'bg-google-blue/5' : 'bg-google-blue/5'}`}>
+                                                    <div className="text-lg font-black text-google-blue">
+                                                        {user.solvedLabs}
+                                                    </div>
+                                                    <p className={`text-[10px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500' : 'text-gray-500'}`}>
+                                                        Labs
+                                                    </p>
+                                                </div>
+
+                                                {/* Win Rate */}
+                                                <div className={`text-center p-2 rounded-lg ${theme === 'light' ? 'bg-google-green/5' : 'bg-google-green/5'}`}>
+                                                    <div className="text-lg font-black text-google-green">
+                                                        {user.winRate}%
+                                                    </div>
+                                                    <p className={`text-[10px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500' : 'text-gray-500'}`}>
+                                                        Win Rate
+                                                    </p>
+                                                </div>
+
+                                                {/* Attempts */}
+                                                <div className={`text-center p-2 rounded-lg ${theme === 'light' ? 'bg-google-red/5' : 'bg-google-red/5'}`}>
+                                                    <div className="text-lg font-black text-google-red">
+                                                        {user.totalAttempts}
+                                                    </div>
+                                                    <p className={`text-[10px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-gray-500' : 'text-gray-500'}`}>
+                                                        Attempts
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {/* Mobile Stats */}
+                                            <div className="sm:hidden flex flex-col gap-1">
+                                                <div className={`text-right font-bold text-sm ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                                                    {user.score} pts
+                                                </div>
+                                                <div className={`text-right text-xs ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
+                                                    {user.solvedLabs} labs
+                                                </div>
+                                            </div>
+
+                                            {/* View Labs Button */}
+                                            <div className="flex items-center ml-2">
+                                                <button onClick={() => toggleExpanded(user.id)} className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-slate-700 hover:bg-slate-600'} transition-colors`}>
+                                                    {expanded[user.id] ? 'Hide' : 'View'}
+                                                </button>
                                             </div>
                                         </div>
 
-                                        {/* Right Section: Stats */}
-                                        <div className="hidden sm:grid grid-cols-4 gap-4 flex-shrink-0">
-                                            {/* Score */}
-                                            <div className={`text-center p-3 rounded-lg ${theme === 'light' ? 'bg-yellow-100/80' : 'bg-yellow-900/20'}`}>
-                                                <div className={`text-2xl font-black ${theme === 'light' ? 'text-yellow-600' : 'text-yellow-400'}`}>
-                                                    {user.score}
-                                                </div>
-                                                <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${theme === 'light' ? 'text-yellow-700' : 'text-yellow-500'}`}>
-                                                    Points
-                                                </p>
-                                            </div>
+                                        {/* Top 3 Indicator */}
+                                        {isTopThree && (
+                                            <motion.div
+                                                animate={{ scale: [1, 1.2, 1] }}
+                                                transition={{ duration: 2, repeat: Infinity }}
+                                                className="absolute -top-2 -right-2"
+                                            >
+                                                <Award size={32} className="text-yellow-500 drop-shadow-md" />
+                                            </motion.div>
+                                        )}
+                                    </motion.div>
 
-                                            {/* Labs */}
-                                            <div className={`text-center p-3 rounded-lg ${theme === 'light' ? 'bg-blue-100/80' : 'bg-blue-900/20'}`}>
-                                                <div className={`text-2xl font-black ${theme === 'light' ? 'text-blue-600' : 'text-blue-400'}`}>
-                                                    {user.solvedLabs}
-                                                </div>
-                                                <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${theme === 'light' ? 'text-blue-700' : 'text-blue-500'}`}>
-                                                    Labs
-                                                </p>
+                                    {expanded[user.id] && user.solvedList && (
+                                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={`mt-2 p-3 rounded-xl backdrop-blur-xl border ${theme === 'light' ? 'bg-white/80 border-gray-200' : 'bg-slate-800/40 border-slate-700/40'}`}>
+                                            <h4 className="font-bold mb-2 text-sm">Solved Labs</h4>
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                                {user.solvedList.map((lab, i) => (
+                                                    <div key={i} className="p-2 rounded-lg bg-gradient-to-r from-gray-50 to-white border shadow-sm flex items-center justify-between">
+                                                        <div className="text-xs font-semibold">{lab.title}</div>
+                                                        <div className="text-[10px] font-bold text-gray-600">{lab.points} pts</div>
+                                                    </div>
+                                                ))}
                                             </div>
-
-                                            {/* Win Rate */}
-                                            <div className={`text-center p-3 rounded-lg ${theme === 'light' ? 'bg-green-100/80' : 'bg-green-900/20'}`}>
-                                                <div className={`text-2xl font-black ${theme === 'light' ? 'text-green-600' : 'text-green-400'}`}>
-                                                    {user.winRate}%
-                                                </div>
-                                                <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${theme === 'light' ? 'text-green-700' : 'text-green-500'}`}>
-                                                    Win Rate
-                                                </p>
-                                            </div>
-
-                                            {/* Attempts */}
-                                            <div className={`text-center p-3 rounded-lg ${theme === 'light' ? 'bg-purple-100/80' : 'bg-purple-900/20'}`}>
-                                                <div className={`text-2xl font-black ${theme === 'light' ? 'text-purple-600' : 'text-purple-400'}`}>
-                                                    {user.totalAttempts}
-                                                </div>
-                                                <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${theme === 'light' ? 'text-purple-700' : 'text-purple-500'}`}>
-                                                    Attempts
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        {/* Mobile Stats */}
-                                        <div className="sm:hidden flex flex-col gap-2">
-                                            <div className={`text-right font-bold ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
-                                                {user.score} pts
-                                            </div>
-                                            <div className={`text-right text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
-                                                {user.solvedLabs} labs
-                                            </div>
-                                        </div>
-
-                                        {/* View Labs Button */}
-                                        <div className="flex items-center ml-4">
-                                            <button onClick={() => toggleExpanded(user.id)} className={`px-3 py-2 rounded-lg text-sm font-semibold ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-slate-700 hover:bg-slate-600'} transition-colors`}>
-                                                {expanded[user.id] ? 'Hide Labs' : 'View Labs'}
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {/* Top 3 Indicator */}
-                                    {isTopThree && (
-                                        <motion.div
-                                            animate={{ scale: [1, 1.2, 1] }}
-                                            transition={{ duration: 2, repeat: Infinity }}
-                                            className="absolute -top-3 -right-3"
-                                        >
-                                            <Award size={40} className="text-yellow-500 drop-shadow-lg" />
                                         </motion.div>
                                     )}
-                                </motion.div>
-
-                                {expanded[user.id] && user.solvedList && (
-                                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={`mt-3 p-4 rounded-xl backdrop-blur-xl border ${theme === 'light' ? 'bg-white/80 border-gray-200' : 'bg-slate-800/40 border-slate-700/40'}`}>
-                                        <h4 className="font-bold mb-2">Solved Labs</h4>
-                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                            {user.solvedList.map((lab, i) => (
-                                                <div key={i} className="p-3 rounded-lg bg-gradient-to-r from-gray-50 to-white border shadow-sm">
-                                                    <div className="flex items-center justify-between">
-                                                        <div className="text-sm font-semibold">{lab.title}</div>
-                                                        <div className="text-xs font-bold text-gray-600">{lab.points} pts</div>
-                                                    </div>
-                                                    <div className="text-xs text-gray-500 mt-2">{lab.difficulty}</div>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </motion.div>
-                                )}
                                 </>
                             );
                         })}
@@ -502,64 +499,44 @@ const Leaderboard = () => {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.3 }}
-                    className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16"
+                    className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8"
                 >
-                    <div className={`relative overflow-hidden rounded-2xl p-8 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white/60 border-gray-200' : 'bg-slate-800/30 border-slate-700'}`}>
-                        <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                            className="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        />
-                        <Trophy size={40} className={`mx-auto mb-4 ${theme === 'light' ? 'text-yellow-500' : 'text-yellow-400'}`} />
-                        <h3 className={`text-3xl font-black mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                    <div className={`relative overflow-hidden rounded-2xl p-6 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white border-gray-200 shadow-sm' : 'bg-[#303134] border-gray-700'}`}>
+                        <Trophy size={32} className="mx-auto mb-2 text-google-yellow" />
+                        <h3 className={`text-2xl font-black mb-1 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
                             {sortedData.length}
                         </h3>
-                        <p className={theme === 'light' ? 'text-gray-600' : 'text-gray-400'}>
+                        <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
                             Active Hackers
                         </p>
                     </div>
 
-                    <div className={`relative overflow-hidden rounded-2xl p-8 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white/60 border-gray-200' : 'bg-slate-800/30 border-slate-700'}`}>
-                        <motion.div
-                            animate={{ rotate: -360 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                            className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        />
-                        <Target size={40} className={`mx-auto mb-4 ${theme === 'light' ? 'text-blue-500' : 'text-blue-400'}`} />
-                        <h3 className={`text-3xl font-black mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                    <div className={`relative overflow-hidden rounded-2xl p-6 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white border-gray-200 shadow-sm' : 'bg-[#303134] border-gray-700'}`}>
+                        <Target size={32} className="mx-auto mb-2 text-google-blue" />
+                        <h3 className={`text-2xl font-black mb-1 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
                             {Math.max(...sortedData.map(u => u.solvedLabs), 0)}
                         </h3>
-                        <p className={theme === 'light' ? 'text-gray-600' : 'text-gray-400'}>
+                        <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
                             Max Labs Solved
                         </p>
                     </div>
 
-                    <div className={`relative overflow-hidden rounded-2xl p-8 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white/60 border-gray-200' : 'bg-slate-800/30 border-slate-700'}`}>
-                        <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                            className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        />
-                        <Zap size={40} className={`mx-auto mb-4 ${theme === 'light' ? 'text-purple-500' : 'text-purple-400'}`} />
-                        <h3 className={`text-3xl font-black mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                    <div className={`relative overflow-hidden rounded-2xl p-6 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white border-gray-200 shadow-sm' : 'bg-[#303134] border-gray-700'}`}>
+                        <Zap size={32} className="mx-auto mb-2 text-google-red" />
+                        <h3 className={`text-2xl font-black mb-1 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
                             {Math.max(...sortedData.map(u => u.score), 0)}
                         </h3>
-                        <p className={theme === 'light' ? 'text-gray-600' : 'text-gray-400'}>
+                        <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
                             Highest Score
                         </p>
                     </div>
 
-                    <div className={`relative overflow-hidden rounded-2xl p-8 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white/60 border-gray-200' : 'bg-slate-800/30 border-slate-700'}`}>
-                        <motion.div
-                            animate={{ rotate: -360 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                            className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        />
-                        <TrendingUp size={40} className={`mx-auto mb-4 ${theme === 'light' ? 'text-green-500' : 'text-green-400'}`} />
-                        <h3 className={`text-3xl font-black mb-2 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
+                    <div className={`relative overflow-hidden rounded-2xl p-6 text-center backdrop-blur-xl border group ${theme === 'light' ? 'bg-white border-gray-200 shadow-sm' : 'bg-[#303134] border-gray-700'}`}>
+                        <TrendingUp size={32} className="mx-auto mb-2 text-google-green" />
+                        <h3 className={`text-2xl font-black mb-1 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>
                             {Math.round(sortedData.reduce((a, b) => a + b.winRate, 0) / sortedData.length)}%
                         </h3>
-                        <p className={theme === 'light' ? 'text-gray-600' : 'text-gray-400'}>
+                        <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
                             Avg Win Rate
                         </p>
                     </div>

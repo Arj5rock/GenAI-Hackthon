@@ -62,27 +62,49 @@ const Vulnerabilities = () => {
     const { theme } = useTheme();
 
     const owaspTop10Links = [
-        { name: 'Cross-Site Scripting (XSS)', path: '/website/vulnerabilities/xss', icon: <Bug size={40} /> },
-        { name: 'SQL Injection', path: '/website/vulnerabilities/sqli', icon: <Database size={40} /> },
-        { name: 'Broken Authentication', path: '/website/vulnerabilities/broken-auth', icon: <Lock size={40} /> },
-        { name: 'Sensitive Data Exposure', path: '/website/vulnerabilities/sensitive-data-exposure', icon: <EyeOff size={40} /> },
-        { name: 'XML External Entities (XXE)', path: '/website/vulnerabilities/xxe', icon: <Code size={40} /> },
-        { name: 'Broken Access Control', path: '/website/vulnerabilities/broken-access-control', icon: <User size={40} /> },
-        { name: 'Security Misconfiguration', path: '/website/vulnerabilities/security-misconfiguration', icon: <Settings size={40} /> },
-        { name: 'Insecure Deserialization', path: '/website/vulnerabilities/insecure-deserialization', icon: <Server size={40} /> },
-        { name: 'Using Components with Known Vulnerabilities', path: '/website/vulnerabilities/known-vulnerabilities', icon: <Shield size={40} /> },
-        { name: 'Insufficient Logging & Monitoring', path: '/website/vulnerabilities/logging-monitoring', icon: <BarChart size={40} /> },
-        { name: 'Client-Side Scripting', path: '/website/vulnerabilities/client-side-scripting', icon: <Monitor size={40} /> },
+        { name: 'Cross-Site Scripting (XSS)', path: '/website/vulnerabilities/xss', icon: <Bug size={40} />, color: 'blue' },
+        { name: 'SQL Injection', path: '/website/vulnerabilities/sqli', icon: <Database size={40} />, color: 'red' },
+        { name: 'Broken Authentication', path: '/website/vulnerabilities/broken-auth', icon: <Lock size={40} />, color: 'yellow' },
+        { name: 'Sensitive Data Exposure', path: '/website/vulnerabilities/sensitive-data-exposure', icon: <EyeOff size={40} />, color: 'green' },
+        { name: 'XML External Entities (XXE)', path: '/website/vulnerabilities/xxe', icon: <Code size={40} />, color: 'blue' },
+        { name: 'Broken Access Control', path: '/website/vulnerabilities/broken-access-control', icon: <User size={40} />, color: 'red' },
+        { name: 'Security Misconfiguration', path: '/website/vulnerabilities/security-misconfiguration', icon: <Settings size={40} />, color: 'yellow' },
+        { name: 'Insecure Deserialization', path: '/website/vulnerabilities/insecure-deserialization', icon: <Server size={40} />, color: 'green' },
+        { name: 'Using Components with Known Vulnerabilities', path: '/website/vulnerabilities/known-vulnerabilities', icon: <Shield size={40} />, color: 'blue' },
+        { name: 'Insufficient Logging & Monitoring', path: '/website/vulnerabilities/logging-monitoring', icon: <BarChart size={40} />, color: 'red' },
+        { name: 'Client-Side Scripting', path: '/website/vulnerabilities/client-side-scripting', icon: <Monitor size={40} />, color: 'yellow' },
     ];
 
+    const getCardStyles = (color, theme) => {
+        const colors = {
+            blue: { border: 'hover:border-google-blue', bg: 'bg-google-blue/10', text: 'text-google-blue' },
+            red: { border: 'hover:border-google-red', bg: 'bg-google-red/10', text: 'text-google-red' },
+            yellow: { border: 'hover:border-google-yellow', bg: 'bg-google-yellow/10', text: 'text-google-yellow' },
+            green: { border: 'hover:border-google-green', bg: 'bg-google-green/10', text: 'text-google-green' },
+        };
+        const c = colors[color] || colors.blue;
+
+        if (theme === 'light') {
+            return {
+                card: `bg-white border-gray-200 ${c.border}`,
+                icon: `${c.bg} ${c.text}`,
+            };
+        } else {
+            return {
+                card: `bg-[#202124] border-gray-700 ${c.border}`,
+                icon: `${c.bg} ${c.text}`,
+            };
+        }
+    };
+
     return (
-        <div className="relative min-h-screen py-12 px-4 overflow-hidden perspective-1000">
+        <div className={`relative min-h-screen py-12 px-4 overflow-hidden perspective-1000 ${theme === 'light' ? 'bg-white' : 'bg-[#171717]'}`}>
             {/* Dynamic Background Particles */}
             <div className="absolute inset-0 pointer-events-none z-0">
                 {[...Array(20)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className={`absolute rounded-full ${theme === 'light' ? 'bg-blue-500/10' : 'bg-blue-500/20'}`}
+                        className={`absolute rounded-full opacity-20 ${['bg-google-blue', 'bg-google-red', 'bg-google-yellow', 'bg-google-green'][i % 4]}`}
                         initial={{
                             x: Math.random() * window.innerWidth,
                             y: Math.random() * window.innerHeight,
@@ -112,7 +134,7 @@ const Vulnerabilities = () => {
                     transition={{ duration: 0.8, type: "spring" }}
                     className={`text-5xl font-extrabold mb-6 ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}
                 >
-                    Interactive Security Labs
+                    Interactive <span className="text-google-blue">Security</span> <span className="text-google-red">Labs</span>
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0 }}
@@ -125,36 +147,36 @@ const Vulnerabilities = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl mx-auto relative z-10">
-                {owaspTop10Links.map((vuln, index) => (
-                    <motion.div
-                        key={vuln.name}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1, duration: 0.5 }}
-                        className="h-64" // Fixed height for card container
-                    >
-                        <TiltCard
-                            to={vuln.path}
-                            className={`h-full w-full p-8 rounded-2xl shadow-xl border backdrop-blur-md flex flex-col items-center justify-center transition-colors duration-300 ${theme === 'light'
-                                ? 'bg-white/60 border-gray-200 hover:border-blue-400 hover:bg-white/80'
-                                : 'bg-white/5 border-white/10 hover:border-blue-500/50 hover:bg-white/10'
-                                }`}
+                {owaspTop10Links.map((vuln, index) => {
+                    const styles = getCardStyles(vuln.color, theme);
+                    return (
+                        <motion.div
+                            key={vuln.name}
+                            initial={{ opacity: 0, y: 50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1, duration: 0.5 }}
+                            className="h-64" // Fixed height for card container
                         >
-                            <div
-                                className={`mb-6 p-4 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 ${theme === 'light' ? 'text-blue-600' : 'text-blue-400'}`}
-                                style={{ transform: "translateZ(50px)" }}
+                            <TiltCard
+                                to={vuln.path}
+                                className={`h-full w-full p-8 rounded-2xl shadow-xl border backdrop-blur-md flex flex-col items-center justify-center transition-all duration-300 ${styles.card}`}
                             >
-                                {vuln.icon}
-                            </div>
-                            <span
-                                className={`text-2xl font-bold text-center ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}
-                                style={{ transform: "translateZ(30px)" }}
-                            >
-                                {vuln.name}
-                            </span>
-                        </TiltCard>
-                    </motion.div>
-                ))}
+                                <div
+                                    className={`mb-6 p-4 rounded-full ${styles.icon}`}
+                                    style={{ transform: "translateZ(50px)" }}
+                                >
+                                    {vuln.icon}
+                                </div>
+                                <span
+                                    className={`text-2xl font-bold text-center ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}
+                                    style={{ transform: "translateZ(30px)" }}
+                                >
+                                    {vuln.name}
+                                </span>
+                            </TiltCard>
+                        </motion.div>
+                    );
+                })}
             </div>
         </div>
     );
