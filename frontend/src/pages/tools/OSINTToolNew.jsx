@@ -20,23 +20,48 @@ const OSINTToolAdvanced = () => {
         setResults(null);
         try {
             if (searchMode === 'phone') {
-                const url = `https://x2-proxy.vercel.app/api?num=${encodeURIComponent(target)}`;
-                const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+                // Use backend proxy to avoid CORS issues
+                const url = `http://localhost:5000/api/tools/osint-proxy?term=${encodeURIComponent(target)}`;
+                const res = await fetch(url);
                 if (!res.ok) throw new Error(`API error ${res.status}`);
                 let payload = await res.json();
-                if (Array.isArray(payload) && payload.length) payload = payload[0];
+
+                // Extra safety: If payload is a string (double-encoded), parse it again
+                if (typeof payload === 'string') {
+                    try {
+                        payload = JSON.parse(payload);
+                    } catch (e) {
+                        console.error('Failed to parse double-encoded JSON:', e);
+                    }
+                }
+
+                // Handle new API structure: { data: { result: [...] } }
+                let data = null;
+                if (payload.data && payload.data.result && Array.isArray(payload.data.result) && payload.data.result.length > 0) {
+                    data = payload.data.result[0];
+                } else if (Array.isArray(payload) && payload.length) {
+                    data = payload[0];
+                } else if (payload.data && payload.data.result) {
+                    // Handle case where result might not be an array but a single object, though sample shows array
+                    data = payload.data.result;
+                } else {
+                    data = payload;
+                }
+
+                if (!data) throw new Error('No results found');
 
                 const normalized = {
-                    phone: payload.phone || payload.mobile || target,
-                    name: payload.name || payload.owner || 'Unknown',
-                    father_name: payload.father_name || payload.father || 'Not Available',
-                    email: payload.email || 'Not Available',
-                    carrier: payload.carrier || 'Not Available',
-                    circle: payload.circle || payload.telecom_circle || 'Not Available',
-                    alt_mobile: payload.alt_mobile || payload.alt_numbers || [],
-                    address: payload.address || payload.location || 'Not Available',
-                    id_number: payload.id_number || 'Not Available',
-                    id: payload.id || 'Not Available',
+                    header: payload.header || '',
+                    phone: data.mobile || data.phone || target,
+                    name: data.name || data.owner || 'Unknown',
+                    father_name: data.father_name || data.father || 'Not Available',
+                    email: data.email || 'Not Available',
+                    carrier: data.carrier || data.circle || 'Not Available', // Fallback to circle if carrier missing
+                    circle: data.circle || data.telecom_circle || 'Not Available',
+                    alt_mobile: data.alt_mobile ? (Array.isArray(data.alt_mobile) ? data.alt_mobile : (typeof data.alt_mobile === 'string' && data.alt_mobile.includes(',') ? data.alt_mobile.split(',') : [data.alt_mobile])) : [],
+                    address: data.address || data.location || 'Not Available',
+                    id_number: data.id_number || 'Not Available',
+                    id: data.id || 'Not Available',
                     raw: payload
                 };
                 setResults(normalized);
@@ -154,7 +179,7 @@ const OSINTToolAdvanced = () => {
                     <AnimatePresence>
                         {results && (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} variants={containerVariants} className="space-y-8">
-                                
+
                                 {/* Primary Info Card */}
                                 <motion.div variants={itemVariants} className={`rounded-3xl backdrop-blur-xl border transition-all ${isDark ? 'bg-gradient-to-br from-slate-800/60 via-purple-900/40 to-indigo-900/40 border-violet-600/40 shadow-xl shadow-violet-900/20' : 'bg-gradient-to-br from-white/60 via-purple-50/40 to-indigo-50/30 border-violet-300/40 shadow-lg shadow-violet-200/20'} p-8`}>
                                     <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 mb-8 pb-8 border-b border-violet-600/20">
@@ -168,6 +193,11 @@ const OSINTToolAdvanced = () => {
                                             <div className={`text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'} mt-2`}>
                                                 Target Intelligence
                                             </div>
+                                            {results.header && (
+                                                <div className={`mt-3 inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${isDark ? 'bg-violet-900/50 text-violet-300 border border-violet-700/50' : 'bg-violet-100 text-violet-700 border border-violet-200'}`}>
+                                                    {results.header}
+                                                </div>
+                                            )}
                                         </div>
                                         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex gap-2 flex-shrink-0">
                                             <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={copyJSON} className={`p-3 rounded-lg transition-all ${copied ? 'bg-green-500 text-white' : isDark ? 'bg-violet-600/50 hover:bg-violet-600' : 'bg-violet-500/50 hover:bg-violet-500'} text-white shadow-md`}>
