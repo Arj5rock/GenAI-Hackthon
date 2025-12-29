@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+  }
+
+  /* iOS Safe Area Support */
+  html {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    width: 100%;
+    overflow: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    overflow: visible;
+    -webkit-font-smoothing: antialiased;
+    -webkit-touch-callout: none;
+  }
+}
+
+@layer components {
+  /* Mobile-optimized utilities */
+  .pb-safe {
+    @apply pb-4 sm:pb-0;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    @apply pt-4 sm:pt-0;
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .px-safe {
+    @apply px-4 sm:px-0;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Touch-friendly button sizing for mobile */
+  .btn-touch {
+    @apply min-h-12 min-w-12 flex items-center justify-center;
+  }
+
+  /* Mobile card with better spacing */
+  .card-mobile {
+    @apply rounded-2xl border backdrop-blur-md transition-all duration-300;
+  }
+
+  /* Responsive text sizing */
+  .text-responsive {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl;
+  }
+
+  /* Better focus states for mobile */
+  @media (hover: hover) {
+    button:hover {
+      @apply transition-colors duration-200;
+    }
+  }
+
+  @media (hover: none) {
+    button:active {
+      @apply scale-95 transition-transform duration-100;
+    }
+  }
+
+  /* Android-specific touch improvements */
+  button, [role="button"], a[href] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  button:active, [role="button"]:active {
+    opacity: 0.8;
+  }
+
+  /* Prevent double-tap zoom on buttons */
+  button, input[type="button"], input[type="submit"] {
+    touch-action: manipulation;
+  }
+
+  /* Smooth scrolling */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevent zoom on input focus (iOS) */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    font-size: 16px;
+  }
+}
